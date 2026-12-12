@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation"; // <-- Novo Import
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -10,7 +10,9 @@ import { motion, AnimatePresence } from "framer-motion";
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const pathname = usePathname(); // <-- Hook para ler a URL atual
+  const pathname = usePathname();
+
+  if (pathname.startsWith("/admin")) return null;
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -28,6 +30,8 @@ export function Navbar() {
   // A lógica de cor: Fica sólida se o usuário der scroll OU se NÃO estiver na Home
   const isHomePage = pathname === "/";
   const isSolid = !isHomePage || isScrolled;
+
+  
 
   return (
     <header
